@@ -1,4 +1,4 @@
-package com.tkkt.racetournamentmono.dto.request;
+package com.tkkt.racetournamentmono.dto.request.contract_requirement;
 
 import lombok.AllArgsConstructor;
 import lombok.Data;

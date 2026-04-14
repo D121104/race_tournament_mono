@@ -1,8 +1,8 @@
 package com.tkkt.racetournamentmono.service;
 
 import com.tkkt.racetournamentmono.common.SponsorContractStatus;
-import com.tkkt.racetournamentmono.dto.request.CreateSponsorContractRequest;
-import com.tkkt.racetournamentmono.dto.request.UpdateSponsorContractRequest;
+import com.tkkt.racetournamentmono.dto.request.sponsor_contract.CreateSponsorContractRequest;
+import com.tkkt.racetournamentmono.dto.request.sponsor_contract.UpdateSponsorContractRequest;
 import com.tkkt.racetournamentmono.dto.response.SponsorContractResponse;
 import com.tkkt.racetournamentmono.entity.*;
 import com.tkkt.racetournamentmono.exception.AppException;

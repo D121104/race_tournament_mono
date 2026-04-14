@@ -1,7 +1,7 @@
 package com.tkkt.racetournamentmono.service;
 
-import com.tkkt.racetournamentmono.dto.request.CreateSponsorRequest;
-import com.tkkt.racetournamentmono.dto.request.UpdateSponsorRequest;
+import com.tkkt.racetournamentmono.dto.request.sponsor.CreateSponsorRequest;
+import com.tkkt.racetournamentmono.dto.request.sponsor.UpdateSponsorRequest;
 import com.tkkt.racetournamentmono.entity.Sponsor;
 import com.tkkt.racetournamentmono.exception.AppException;
 import com.tkkt.racetournamentmono.exception.ErrorCode;

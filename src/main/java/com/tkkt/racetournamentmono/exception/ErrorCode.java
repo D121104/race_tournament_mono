@@ -13,7 +13,7 @@ public enum ErrorCode {
     SEASON_NOT_FOUND(1003, "Season not found", HttpStatus.NOT_FOUND),
     TOURNAMENT_NOT_FOUND(1004, "Tournament not found", HttpStatus.NOT_FOUND),
     RACER_NOT_FOUND(1005, "Racer not found", HttpStatus.NOT_FOUND),
-    RACER_RESULT_NOT_FOUND(1006, "Racer result not found", HttpStatus.NOT_FOUND),
+    RACE_RESULT_NOT_FOUND(1006, "Racer result not found", HttpStatus.NOT_FOUND),
     SPONSOR_NOT_FOUND(1007, "Sponsor not found", HttpStatus.NOT_FOUND),
     SPONSOR_CONTRACT_NOT_FOUND(1008, "Sponsor contract not found", HttpStatus.NOT_FOUND),
     CONTRACT_REQUIREMENT_NOT_FOUND(1009, "Contract requirement not found", HttpStatus.NOT_FOUND),

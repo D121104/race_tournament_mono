@@ -1,7 +1,7 @@
 package com.tkkt.racetournamentmono.service;
 
-import com.tkkt.racetournamentmono.dto.request.CreateContractRequirementRequest;
-import com.tkkt.racetournamentmono.dto.request.UpdateContractRequirementRequest;
+import com.tkkt.racetournamentmono.dto.request.contract_requirement.CreateContractRequirementRequest;
+import com.tkkt.racetournamentmono.dto.request.contract_requirement.UpdateContractRequirementRequest;
 import com.tkkt.racetournamentmono.entity.ContractRequirement;
 import com.tkkt.racetournamentmono.exception.AppException;
 import com.tkkt.racetournamentmono.exception.ErrorCode;

@@ -1,4 +1,4 @@
-package com.tkkt.racetournamentmono.dto.request;
+package com.tkkt.racetournamentmono.dto.request.sponsor_contract;
 
 import com.tkkt.racetournamentmono.common.SponsorContractStatus;
 import lombok.AllArgsConstructor;

@@ -1,12 +1,12 @@
 package com.tkkt.racetournamentmono.service;
 
-import com.tkkt.racetournamentmono.dto.request.UpdateRaceResultRequest;
+import com.tkkt.racetournamentmono.dto.request.race_result.UpdateRaceResultRequest;
 import com.tkkt.racetournamentmono.dto.response.RaceResultResponse;
 import com.tkkt.racetournamentmono.entity.RaceResult;
 import com.tkkt.racetournamentmono.entity.Racer;
 import com.tkkt.racetournamentmono.exception.AppException;
 import com.tkkt.racetournamentmono.exception.ErrorCode;
-import com.tkkt.racetournamentmono.repository.RacerResultRepository;
+import com.tkkt.racetournamentmono.repository.RaceResultRepository;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
@@ -14,18 +14,17 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Map;
 
 @Service
 @AllArgsConstructor
 @Slf4j
 public class RaceResultService {
-    private RacerResultRepository racerResultRepository;
+    private RaceResultRepository raceResultRepository;
     private RacerService racerService;
 
     @Transactional(readOnly = true)
     public List<RaceResultResponse> findAllByRaceId(Long raceId) {
-        List<RaceResult> raceResults = racerResultRepository.findAllByRaceId(raceId);
+        List<RaceResult> raceResults = raceResultRepository.findAllByRaceId(raceId);
         List<RaceResultResponse> raceResultResponses = new ArrayList<>();
         for (RaceResult result : raceResults){
             Racer racer = racerService.getRacerInfoById(result.getRacerId());
@@ -46,9 +45,9 @@ public class RaceResultService {
     }
 
     @Transactional
-    public RaceResult updateSingleResult(Long resultId, UpdateRaceResultRequest request) {
-        RaceResult result = racerResultRepository.findById(resultId)
-                .orElseThrow(() -> new AppException(ErrorCode.RACER_RESULT_NOT_FOUND));
+    public RaceResult updateResult(Long resultId, UpdateRaceResultRequest request) {
+        RaceResult result = raceResultRepository.findById(resultId)
+                .orElseThrow(() -> new AppException(ErrorCode.RACE_RESULT_NOT_FOUND));
 
         if (request.getTime() != null) {
             result.setTime(request.getTime());
@@ -66,7 +65,7 @@ public class RaceResultService {
             result.setPoints(request.getPoints());
         }
 
-        return racerResultRepository.save(result);
+        return raceResultRepository.save(result);
     }
 
     @Transactional
@@ -77,12 +76,11 @@ public class RaceResultService {
             Long resultId = resultIds.get(i);
             UpdateRaceResultRequest request = requests.get(i);
 
-            RaceResult result = racerResultRepository.findById(resultId)
-                    .orElseThrow(() -> new AppException(ErrorCode.RACER_RESULT_NOT_FOUND));
+            RaceResult result = raceResultRepository.findById(resultId)
+                    .orElseThrow(() -> new AppException(ErrorCode.RACE_RESULT_NOT_FOUND));
 
-            // Verify result belongs to the specified race
             if (!result.getRaceId().equals(raceId)) {
-                throw new AppException(ErrorCode.RACER_RESULT_NOT_FOUND);
+                throw new AppException(ErrorCode.RACE_RESULT_NOT_FOUND);
             }
 
             if (request.getTime() != null) {
@@ -104,11 +102,11 @@ public class RaceResultService {
             updatedResults.add(result);
         }
 
-        return racerResultRepository.saveAll(updatedResults);
+        return raceResultRepository.saveAll(updatedResults);
     }
 
     @Transactional
     public List<RaceResult> updateRaceResult(List<RaceResult> raceResults) {
-        return racerResultRepository.saveAll(raceResults);
+        return raceResultRepository.saveAll(raceResults);
     }
 }

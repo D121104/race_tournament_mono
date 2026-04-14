@@ -1,6 +1,5 @@
-package com.tkkt.racetournamentmono.dto.request;
+package com.tkkt.racetournamentmono.dto.request.sponsor_contract;
 
-import com.tkkt.racetournamentmono.common.SponsorContractStatus;
 import jakarta.validation.constraints.NotNull;
 import lombok.AllArgsConstructor;
 import lombok.Data;

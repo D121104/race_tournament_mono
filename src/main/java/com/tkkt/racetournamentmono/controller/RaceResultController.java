@@ -1,8 +1,8 @@
 package com.tkkt.racetournamentmono.controller;
 
 import com.tkkt.racetournamentmono.dto.ApiResponse;
-import com.tkkt.racetournamentmono.dto.request.BatchUpdateRaceResultItem;
-import com.tkkt.racetournamentmono.dto.request.UpdateRaceResultRequest;
+import com.tkkt.racetournamentmono.dto.request.race_result.BatchUpdateRaceResultItem;
+import com.tkkt.racetournamentmono.dto.request.race_result.UpdateRaceResultRequest;
 import com.tkkt.racetournamentmono.dto.response.RaceResultResponse;
 import com.tkkt.racetournamentmono.entity.RaceResult;
 import com.tkkt.racetournamentmono.service.RaceResultService;
@@ -35,7 +35,7 @@ public class RaceResultController {
         return ApiResponse.<RaceResult>builder()
                 .code(200)
                 .message("Cập nhật kết quả thành công")
-                .result(raceResultService.updateSingleResult(resultId, request))
+                .result(raceResultService.updateResult(resultId, request))
                 .build();
     }
 

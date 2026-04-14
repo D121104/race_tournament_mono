@@ -1,8 +1,8 @@
 package com.tkkt.racetournamentmono.controller;
 
 import com.tkkt.racetournamentmono.dto.ApiResponse;
-import com.tkkt.racetournamentmono.dto.request.CreateSponsorRequest;
-import com.tkkt.racetournamentmono.dto.request.UpdateSponsorRequest;
+import com.tkkt.racetournamentmono.dto.request.sponsor.CreateSponsorRequest;
+import com.tkkt.racetournamentmono.dto.request.sponsor.UpdateSponsorRequest;
 import com.tkkt.racetournamentmono.entity.Sponsor;
 import com.tkkt.racetournamentmono.service.SponsorService;
 import jakarta.validation.Valid;
