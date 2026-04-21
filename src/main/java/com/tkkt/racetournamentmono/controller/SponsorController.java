@@ -27,41 +27,12 @@ public class SponsorController {
                 .build();
     }
 
-    @GetMapping("{sponsorId}")
-    public ApiResponse<Sponsor> getSponsorById(@PathVariable("sponsorId") Long sponsorId) {
-        return ApiResponse.<Sponsor>builder()
-                .code(200)
-                .message("Lấy thông tin nhà tài trợ thành công")
-                .result(sponsorService.getSponsorById(sponsorId))
-                .build();
-    }
-
     @PostMapping("create")
     public ApiResponse<Sponsor> createSponsor(@Valid @RequestBody CreateSponsorRequest request) {
         return ApiResponse.<Sponsor>builder()
                 .code(201)
                 .message("Tạo nhà tài trợ thành công")
                 .result(sponsorService.createSponsor(request))
-                .build();
-    }
-
-    @PostMapping("update/{sponsorId}")
-    public ApiResponse<Sponsor> updateSponsor(
-            @PathVariable("sponsorId") Long sponsorId,
-            @RequestBody UpdateSponsorRequest request) {
-        return ApiResponse.<Sponsor>builder()
-                .code(200)
-                .message("Cập nhật nhà tài trợ thành công")
-                .result(sponsorService.updateSponsor(sponsorId, request))
-                .build();
-    }
-
-    @DeleteMapping("{sponsorId}")
-    public ApiResponse<Sponsor> deleteSponsor(@PathVariable("sponsorId") Long sponsorId) {
-        return ApiResponse.<Sponsor>builder()
-                .code(200)
-                .message("Xóa nhà tài trợ thành công")
-                .result(sponsorService.deleteSponsor(sponsorId))
                 .build();
     }
 }

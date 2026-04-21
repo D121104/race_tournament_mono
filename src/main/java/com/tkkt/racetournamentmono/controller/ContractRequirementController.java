@@ -27,15 +27,6 @@ public class ContractRequirementController {
                 .build();
     }
 
-    @GetMapping("{requirementId}")
-    public ApiResponse<ContractRequirement> getRequirementById(
-            @PathVariable("requirementId") Long requirementId) {
-        return ApiResponse.<ContractRequirement>builder()
-                .code(200)
-                .message("Lấy thông tin yêu cầu hợp đồng thành công")
-                .result(contractRequirementService.getRequirementById(requirementId))
-                .build();
-    }
 
     @PostMapping("create")
     public ApiResponse<ContractRequirement> createRequirement(
@@ -44,27 +35,6 @@ public class ContractRequirementController {
                 .code(201)
                 .message("Tạo yêu cầu hợp đồng thành công")
                 .result(contractRequirementService.createRequirement(request))
-                .build();
-    }
-
-    @PostMapping("update/{requirementId}")
-    public ApiResponse<ContractRequirement> updateRequirement(
-            @PathVariable("requirementId") Long requirementId,
-            @RequestBody UpdateContractRequirementRequest request) {
-        return ApiResponse.<ContractRequirement>builder()
-                .code(200)
-                .message("Cập nhật yêu cầu hợp đồng thành công")
-                .result(contractRequirementService.updateRequirement(requirementId, request))
-                .build();
-    }
-
-    @DeleteMapping("{requirementId}")
-    public ApiResponse<ContractRequirement> deleteRequirement(
-            @PathVariable("requirementId") Long requirementId) {
-        return ApiResponse.<ContractRequirement>builder()
-                .code(200)
-                .message("Xóa yêu cầu hợp đồng thành công")
-                .result(contractRequirementService.deleteRequirement(requirementId))
                 .build();
     }
 }
