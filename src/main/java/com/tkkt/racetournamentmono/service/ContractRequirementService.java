@@ -23,11 +23,6 @@ public class ContractRequirementService {
         return contractRequirementRepository.findAll();
     }
 
-    @Transactional(readOnly = true)
-    public ContractRequirement getRequirementById(Long id) {
-        return contractRequirementRepository.findById(id)
-                .orElseThrow(() -> new AppException(ErrorCode.CONTRACT_REQUIREMENT_NOT_FOUND));
-    }
 
     @Transactional
     public ContractRequirement createRequirement(CreateContractRequirementRequest request) {
@@ -39,29 +34,4 @@ public class ContractRequirementService {
         return contractRequirementRepository.save(requirement);
     }
 
-    @Transactional
-    public ContractRequirement updateRequirement(Long id, UpdateContractRequirementRequest request) {
-        ContractRequirement requirement = contractRequirementRepository.findById(id)
-                .orElseThrow(() -> new AppException(ErrorCode.CONTRACT_REQUIREMENT_NOT_FOUND));
-
-        if (request.getRequirementName() != null) {
-            requirement.setRequirementName(request.getRequirementName());
-        }
-        if (request.getDescription() != null) {
-            requirement.setDescription(request.getDescription());
-        }
-        if (request.getCategory() != null) {
-            requirement.setCategory(request.getCategory());
-        }
-
-        return contractRequirementRepository.save(requirement);
-    }
-
-    @Transactional
-    public ContractRequirement deleteRequirement(Long id) {
-        ContractRequirement requirement = contractRequirementRepository.findById(id)
-                .orElseThrow(() -> new AppException(ErrorCode.CONTRACT_REQUIREMENT_NOT_FOUND));
-        contractRequirementRepository.delete(requirement);
-        return requirement;
-    }
 }

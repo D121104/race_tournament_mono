@@ -37,4 +37,5 @@ public class ContractRequirementController {
                 .result(contractRequirementService.createRequirement(request))
                 .build();
     }
+
 }

@@ -1,5 +1,6 @@
 package com.tkkt.racetournamentmono.entity;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.*;
 
@@ -19,9 +20,13 @@ public class ContractRequirementMapping implements Serializable {
     @Column(name = "id", updatable = false, nullable = false)
     private Long id;
 
-    @Column(name = "contract_id", nullable = false)
-    private Long contractId;
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "contract_id", nullable = false)
+    @JsonIgnore
+    private SponsorContract contract;
 
-    @Column(name = "requirement_id", nullable = false)
-    private Long requirementId;
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "requirement_id", nullable = false)
+    @JsonIgnore
+    private ContractRequirement requirement;
 }

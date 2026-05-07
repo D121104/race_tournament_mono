@@ -8,7 +8,6 @@ import com.tkkt.racetournamentmono.exception.AppException;
 import com.tkkt.racetournamentmono.exception.ErrorCode;
 import com.tkkt.racetournamentmono.repository.RaceResultRepository;
 import lombok.AllArgsConstructor;
-import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -17,17 +16,16 @@ import java.util.List;
 
 @Service
 @AllArgsConstructor
-@Slf4j
+@SuppressWarnings("null")
 public class RaceResultService {
     private RaceResultRepository raceResultRepository;
-    private RacerService racerService;
 
     @Transactional(readOnly = true)
     public List<RaceResultResponse> findAllByRaceId(Long raceId) {
-        List<RaceResult> raceResults = raceResultRepository.findAllByRaceId(raceId);
+        List<RaceResult> raceResults = raceResultRepository.findAllByRace_Id(raceId);
         List<RaceResultResponse> raceResultResponses = new ArrayList<>();
         for (RaceResult result : raceResults){
-            Racer racer = racerService.getRacerInfoById(result.getRacerId());
+            Racer racer = result.getRacer();
             RaceResultResponse raceResultResponse = RaceResultResponse.builder()
                     .id(result.getId())
                     .racer(racer)
@@ -79,7 +77,7 @@ public class RaceResultService {
             RaceResult result = raceResultRepository.findById(resultId)
                     .orElseThrow(() -> new AppException(ErrorCode.RACE_RESULT_NOT_FOUND));
 
-            if (!result.getRaceId().equals(raceId)) {
+            if (result.getRace() == null || !result.getRace().getId().equals(raceId)) {
                 throw new AppException(ErrorCode.RACE_RESULT_NOT_FOUND);
             }
 

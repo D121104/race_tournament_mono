@@ -1,5 +1,6 @@
 package com.tkkt.racetournamentmono.entity;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.tkkt.racetournamentmono.common.SponsorContractStatus;
 import jakarta.persistence.*;
 import lombok.*;
@@ -20,14 +21,20 @@ public class SponsorContract implements Serializable {
     @Column(name = "id", updatable = false, nullable = false)
     private Long id;
 
-    @Column(name = "sponsor_id", nullable = false)
-    private Long sponsorId;
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "sponsor_id", nullable = false)
+    @JsonIgnore
+    private Sponsor sponsor;
 
-    @Column(name = "tournament_id", nullable = false)
-    private Long tournamentId;
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "tournament_id", nullable = false)
+    @JsonIgnore
+    private Tournament tournament;
 
-    @Column(name = "season_id")
-    private Long seasonId;
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "season_id")
+    @JsonIgnore
+    private Season season;
 
     @Column(name = "contract_value")
     private Double contractValue;

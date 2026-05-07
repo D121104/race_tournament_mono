@@ -1,5 +1,6 @@
 package com.tkkt.racetournamentmono.entity;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.*;
 
@@ -19,9 +20,13 @@ public class RacerSeason implements Serializable {
     @Column(name = "id", updatable = false, nullable = false)
     private Long id;
 
-    @Column(name = "racer_id", nullable = false)
-    private Long racerId;
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "racer_id", nullable = false)
+    @JsonIgnore
+    private Racer racer;
 
-    @Column(name = "season_id", nullable = false)
-    private Long seasonId;
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "season_id", nullable = false)
+    @JsonIgnore
+    private Season season;
 }

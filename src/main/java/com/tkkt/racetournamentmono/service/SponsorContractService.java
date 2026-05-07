@@ -12,7 +12,6 @@ import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -35,40 +34,29 @@ public class SponsorContractService {
     }
 
     @Transactional(readOnly = true)
-    public List<SponsorContractResponse> getContractsByTournamentId(Long tournamentId) {
-        return sponsorContractRepository.findAllByTournamentId(tournamentId).stream()
-                .map(this::toResponse)
-                .collect(Collectors.toList());
-    }
-
-    @Transactional(readOnly = true)
     public SponsorContractResponse getContractById(Long id) {
-        SponsorContract contract = sponsorContractRepository.findById(id)
-                .orElseThrow(() -> new AppException(ErrorCode.SPONSOR_CONTRACT_NOT_FOUND));
-        return toResponse(contract);
+        return toResponse(getContractOrThrow(id));
     }
 
     @Transactional
     public SponsorContractResponse createContract(CreateSponsorContractRequest request) {
-        // Validate sponsor exists
-        sponsorRepository.findById(request.getSponsorId())
-                .orElseThrow(() -> new AppException(ErrorCode.SPONSOR_NOT_FOUND));
+        Sponsor sponsor = sponsorRepository.findById(request.getSponsorId())
+            .orElseThrow(() -> new AppException(ErrorCode.SPONSOR_NOT_FOUND));
 
-        // Validate tournament exists
-        tournamentRepository.findById(request.getTournamentId())
-                .orElseThrow(() -> new AppException(ErrorCode.TOURNAMENT_NOT_FOUND));
+        Tournament tournament = tournamentRepository.findById(request.getTournamentId())
+            .orElseThrow(() -> new AppException(ErrorCode.TOURNAMENT_NOT_FOUND));
 
-        // Validate season if provided
+        Season season = null;
         if (request.getSeasonId() != null) {
-            seasonRepository.findById(request.getSeasonId())
-                    .orElseThrow(() -> new AppException(ErrorCode.SEASON_NOT_FOUND));
+            season = seasonRepository.findById(request.getSeasonId())
+                .orElseThrow(() -> new AppException(ErrorCode.SEASON_NOT_FOUND));
         }
 
         // Build contract
         SponsorContract contract = SponsorContract.builder()
-                .sponsorId(request.getSponsorId())
-                .tournamentId(request.getTournamentId())
-                .seasonId(request.getSeasonId())
+            .sponsor(sponsor)
+            .tournament(tournament)
+            .season(season)
                 .contractValue(request.getContractValue())
                 .startDate(request.getStartDate())
                 .endDate(request.getEndDate())
@@ -81,9 +69,11 @@ public class SponsorContractService {
         // Add existing requirements via mapping table
         if (request.getRequirementIds() != null && !request.getRequirementIds().isEmpty()) {
             for (Long reqId : request.getRequirementIds()) {
+                ContractRequirement requirement = contractRequirementRepository.findById(reqId)
+                        .orElseThrow(() -> new AppException(ErrorCode.CONTRACT_REQUIREMENT_NOT_FOUND));
                 ContractRequirementMapping mapping = ContractRequirementMapping.builder()
-                        .contractId(contract.getId())
-                        .requirementId(reqId)
+                        .contract(contract)
+                        .requirement(requirement)
                         .build();
                 contractRequirementMappingRepository.save(mapping);
             }
@@ -100,124 +90,39 @@ public class SponsorContractService {
                 requirement = contractRequirementRepository.save(requirement);
 
                 ContractRequirementMapping mapping = ContractRequirementMapping.builder()
-                        .contractId(contract.getId())
-                        .requirementId(requirement.getId())
+                    .contract(contract)
+                    .requirement(requirement)
                         .build();
                 contractRequirementMappingRepository.save(mapping);
             }
         }
 
-        return toResponse(contract);
-    }
-
-    @Transactional
-    public SponsorContractResponse updateContract(Long id, UpdateSponsorContractRequest request) {
-        SponsorContract contract = sponsorContractRepository.findById(id)
-                .orElseThrow(() -> new AppException(ErrorCode.SPONSOR_CONTRACT_NOT_FOUND));
-
-        if (request.getContractValue() != null) {
-            contract.setContractValue(request.getContractValue());
-        }
-        if (request.getStartDate() != null) {
-            contract.setStartDate(request.getStartDate());
-        }
-        if (request.getEndDate() != null) {
-            contract.setEndDate(request.getEndDate());
-        }
-        if (request.getStatus() != null) {
-            contract.setStatus(request.getStatus());
-        }
-        if (request.getTerms() != null) {
-            contract.setTerms(request.getTerms());
-        }
-
-        // Update requirements if provided - delete old mappings and create new ones
-        if (request.getRequirementIds() != null) {
-            contractRequirementMappingRepository.deleteAllByContractId(contract.getId());
-
-            for (Long reqId : request.getRequirementIds()) {
-                ContractRequirementMapping mapping = ContractRequirementMapping.builder()
-                        .contractId(contract.getId())
-                        .requirementId(reqId)
-                        .build();
-                contractRequirementMappingRepository.save(mapping);
-            }
-
-            // Create and add new requirements
-            if (request.getNewRequirements() != null && !request.getNewRequirements().isEmpty()) {
-                for (CreateSponsorContractRequest.NewRequirement newReq : request.getNewRequirements()) {
-                    ContractRequirement requirement = ContractRequirement.builder()
-                            .requirementName(newReq.getRequirementName())
-                            .description(newReq.getDescription())
-                            .category(newReq.getCategory())
-                            .build();
-                    requirement = contractRequirementRepository.save(requirement);
-
-                    ContractRequirementMapping mapping = ContractRequirementMapping.builder()
-                            .contractId(contract.getId())
-                            .requirementId(requirement.getId())
-                            .build();
-                    contractRequirementMappingRepository.save(mapping);
-                }
-            }
-        }
-
-        contract = sponsorContractRepository.save(contract);
-        return toResponse(contract);
-    }
-
-    @Transactional
-    public SponsorContractResponse activateContract(Long id) {
-        SponsorContract contract = sponsorContractRepository.findById(id)
-                .orElseThrow(() -> new AppException(ErrorCode.SPONSOR_CONTRACT_NOT_FOUND));
-        contract.setStatus(SponsorContractStatus.ACTIVE);
-        contract = sponsorContractRepository.save(contract);
-        return toResponse(contract);
-    }
-
-    @Transactional
-    public SponsorContractResponse cancelContract(Long id) {
-        SponsorContract contract = sponsorContractRepository.findById(id)
-                .orElseThrow(() -> new AppException(ErrorCode.SPONSOR_CONTRACT_NOT_FOUND));
-        contract.setStatus(SponsorContractStatus.CANCELLED);
-        contract = sponsorContractRepository.save(contract);
-        return toResponse(contract);
-    }
-
-    @Transactional
-    public SponsorContractResponse deleteContract(Long id) {
-        SponsorContract contract = sponsorContractRepository.findById(id)
-                .orElseThrow(() -> new AppException(ErrorCode.SPONSOR_CONTRACT_NOT_FOUND));
-        SponsorContractResponse response = toResponse(contract);
-        // Delete mappings first
-        contractRequirementMappingRepository.deleteAllByContractId(id);
-        sponsorContractRepository.delete(contract);
-        return response;
+        return toResponse(getContractOrThrow(contract.getId()));
     }
 
     private SponsorContractResponse toResponse(SponsorContract contract) {
-        Sponsor sponsor = sponsorRepository.findById(contract.getSponsorId()).orElse(null);
-        Tournament tournament = tournamentRepository.findById(contract.getTournamentId()).orElse(null);
-        Season season = contract.getSeasonId() != null
-                ? seasonRepository.findById(contract.getSeasonId()).orElse(null)
-                : null;
+        Sponsor sponsor = contract.getSponsor();
+        Tournament tournament = contract.getTournament();
+        Season season = contract.getSeason();
 
-        // Get requirements via mapping table
-        List<ContractRequirementMapping> mappings = contractRequirementMappingRepository
-                .findAllByContractId(contract.getId());
-        List<ContractRequirement> requirements = new ArrayList<>();
-        for (ContractRequirementMapping mapping : mappings) {
-            contractRequirementRepository.findById(mapping.getRequirementId())
-                    .ifPresent(requirements::add);
-        }
+        List<ContractRequirementMapping> mappings =
+            contractRequirementMappingRepository.findAllByContract_Id(contract.getId());
+        List<ContractRequirement> requirements = mappings.stream()
+            .map(ContractRequirementMapping::getRequirement)
+            .filter(requirement -> requirement != null)
+            .collect(Collectors.toList());
+
+        Long sponsorId = sponsor != null ? sponsor.getId() : null;
+        Long tournamentId = tournament != null ? tournament.getId() : null;
+        Long seasonId = season != null ? season.getId() : null;
 
         return SponsorContractResponse.builder()
                 .id(contract.getId())
-                .sponsorId(contract.getSponsorId())
+                .sponsorId(sponsorId)
                 .sponsorName(sponsor != null ? sponsor.getSponsorName() : null)
-                .tournamentId(contract.getTournamentId())
+                .tournamentId(tournamentId)
                 .tournamentName(tournament != null ? tournament.getTournamentName() : null)
-                .seasonId(contract.getSeasonId())
+                .seasonId(seasonId)
                 .seasonName(season != null ? season.getSeasonName() : null)
                 .contractValue(contract.getContractValue())
                 .startDate(contract.getStartDate())
@@ -226,5 +131,10 @@ public class SponsorContractService {
                 .terms(contract.getTerms())
                 .requirements(requirements)
                 .build();
+    }
+
+    private SponsorContract getContractOrThrow(Long id) {
+        return sponsorContractRepository.findById(id)
+                .orElseThrow(() -> new AppException(ErrorCode.SPONSOR_CONTRACT_NOT_FOUND));
     }
 }

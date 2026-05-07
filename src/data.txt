@@ -1,0 +1,79 @@
+-- 1. DỮ LIỆU GIẢI ĐUA (tbl_tournaments)
+INSERT INTO tbl_tournaments (id, tournament_name, description) VALUES
+(1, 'Formula 1 World Championship', 'Giải đua xe Công thức 1 vô địch thế giới.'),
+(2, 'MotoGP World Championship', 'Giải đua xe mô tô đường trường vô địch thế giới.'),
+(3, 'World Endurance Championship', 'Giải đua xe sức bền thế giới của FIA.');
+
+-- 2. DỮ LIỆU MÙA GIẢI (tbl_seasons)
+-- Mỗi giải đua có 3 mùa (2023, 2024, 2025)
+INSERT INTO tbl_seasons (id, tournament_id, season_name, year_of_organization, description) VALUES
+-- Seasons cho F1 (Tournament ID: 1)
+(1, 1, 'F1 Season 2023', 2023, 'Mùa giải F1 năm 2023'),
+(2, 1, 'F1 Season 2024', 2024, 'Mùa giải F1 năm 2024'),
+(3, 1, 'F1 Season 2025', 2025, 'Mùa giải F1 dự kiến 2025'),
+-- Seasons cho MotoGP (Tournament ID: 2)
+(4, 2, 'MotoGP Season 2023', 2023, 'Mùa giải MotoGP năm 2023'),
+(5, 2, 'MotoGP Season 2024', 2024, 'Mùa giải MotoGP năm 2024'),
+(6, 2, 'MotoGP Season 2025', 2025, 'Mùa giải MotoGP dự kiến 2025'),
+-- Seasons cho WEC (Tournament ID: 3)
+(7, 3, 'WEC Season 2023', 2023, 'Mùa giải WEC năm 2023'),
+(8, 3, 'WEC Season 2024', 2024, 'Mùa giải WEC năm 2024'),
+(9, 3, 'WEC Season 2025', 2025, 'Mùa giải WEC dự kiến 2025');
+
+-- 3. DỮ LIỆU CHẶNG ĐUA (tbl_races)
+-- Mỗi mùa có 3 chặng đua (Tổng cộng 27 chặng)
+INSERT INTO tbl_races (id, season_id, race_name, location, date, length, number_of_laps, description) VALUES
+-- Races cho Season 1 (F1 2023)
+(1, 1, 'Bahrain Grand Prix', 'Sakhir', '2023-03-05', 5.412, 57, 'Chặng đua đêm mở màn'),
+(2, 1, 'Monaco Grand Prix', 'Monte Carlo', '2023-05-28', 3.337, 78, 'Chặng đua đường phố huyền thoại'),
+(3, 1, 'Abu Dhabi Grand Prix', 'Yas Marina', '2023-11-26', 5.281, 58, 'Chặng kết thúc mùa giải'),
+-- Races cho Season 2 (F1 2024)
+(4, 2, 'Japanese Grand Prix', 'Suzuka', '2024-04-07', 5.807, 53, 'Đường đua số 8'),
+(5, 2, 'British Grand Prix', 'Silverstone', '2024-07-07', 5.891, 52, 'Thánh đường tốc độ Anh quốc'),
+(6, 2, 'Italian Grand Prix', 'Monza', '2024-09-01', 5.793, 53, 'Thánh đường tốc độ Ý'),
+-- Races cho Season 3 (F1 2025)
+(7, 3, 'Australian Grand Prix', 'Melbourne', '2025-03-16', 5.278, 58, 'Mở màn 2025'),
+(8, 3, 'Vietnam Grand Prix', 'Hanoi', '2025-05-15', 5.607, 55, 'Chặng đua đường phố Hà Nội'),
+(9, 3, 'Singapore Grand Prix', 'Marina Bay', '2025-10-05', 4.940, 62, 'Đua đêm tại Singapore'),
+-- (Tiếp tục insert cho các Season ID từ 4 đến 9 tương tự với các địa danh MotoGP và WEC)
+(10, 4, 'MotoGP Qatar', 'Lusail', '2023-03-10', 5.38, 22, 'Night Race'),
+(11, 4, 'MotoGP Spain', 'Jerez', '2023-04-30', 4.42, 25, 'Standard Race'),
+(12, 4, 'MotoGP France', 'Le Mans', '2023-05-14', 4.19, 27, 'Standard Race'),
+(13, 5, 'MotoGP Portugal', 'Algarve', '2024-03-24', 4.59, 25, 'Standard Race'),
+(14, 5, 'MotoGP Americas', 'Austin', '2024-04-14', 5.51, 20, 'Standard Race'),
+(15, 5, 'MotoGP Germany', 'Sachsenring', '2024-07-07', 3.67, 30, 'Standard Race'),
+(16, 6, 'MotoGP Thailand', 'Buriram', '2025-03-02', 4.55, 26, 'Standard Race'),
+(17, 6, 'MotoGP Argentina', 'Termas', '2025-04-06', 4.81, 25, 'Standard Race'),
+(18, 6, 'MotoGP Italy', 'Mugello', '2025-06-01', 5.25, 23, 'Standard Race'),
+(19, 7, 'WEC Sebring', 'USA', '2023-03-17', 6.02, 100, 'Endurance'),
+(20, 7, 'WEC Spa', 'Belgium', '2023-04-29', 7.00, 100, 'Endurance'),
+(21, 7, 'WEC Le Mans', 'France', '2023-06-10', 13.63, 350, '24 Hours of Le Mans'),
+(22, 8, 'WEC Qatar', 'Lusail', '2024-03-02', 5.41, 181, 'Endurance'),
+(23, 8, 'WEC Imola', 'Italy', '2024-04-21', 4.91, 205, 'Endurance'),
+(24, 8, 'WEC Fuji', 'Japan', '2024-09-15', 4.56, 230, 'Endurance'),
+(25, 9, 'WEC Sao Paulo', 'Brazil', '2025-07-13', 4.31, 200, 'Endurance'),
+(26, 9, 'WEC Austin', 'USA', '2025-08-31', 5.51, 180, 'Endurance'),
+(27, 9, 'WEC Bahrain', 'Sakhir', '2025-11-08', 5.41, 235, 'Endurance');
+
+-- 4. DỮ LIỆU TAY ĐUA (tbl_racers)
+INSERT INTO tbl_racers (id, racer_name, gender, date_of_birth, nationality) VALUES
+(1, 'Max Verstappen', 'MALE', '1997-09-30', 'Dutch'),
+(2, 'Lewis Hamilton', 'MALE', '1985-01-07', 'British'),
+(3, 'Charles Leclerc', 'MALE', '1997-10-16', 'Monegasque'),
+(4, 'Lando Norris', 'MALE', '1999-11-13', 'British'),
+(5, 'Carlos Sainz', 'MALE', '1994-09-01', 'Spanish'),
+(6, 'Sergio Perez', 'MALE', '1990-01-26', 'Mexican'),
+(7, 'George Russell', 'MALE', '1998-02-15', 'British'),
+(8, 'Fernando Alonso', 'MALE', '1981-07-29', 'Spanish'),
+(9, 'Oscar Piastri', 'MALE', '2001-04-06', 'Australian'),
+(10, 'Pierre Gasly', 'MALE', '1996-02-07', 'French');
+
+-- 5. DỮ LIỆU ĐĂNG KÝ KẾT QUẢ (tbl_race_results)
+-- Đăng ký 10 tay đua cho mỗi chặng (27 chặng * 10 tay đua = 270 bản ghi)
+-- Dữ liệu cơ bản: status mặc định là 'PENDING', các trường kết quả để NULL hoặc 0
+-- (Ví dụ cho Race 1, bạn lặp lại tương tự cho các Race ID từ 2 đến 27)
+
+INSERT INTO tbl_race_results (race_id, racer_id, time, laps_completed, final_position, status, points)
+SELECT r.id, rc.id, NULL, '0', NULL, 'SCHEDULED', 0.0
+FROM tbl_races r
+CROSS JOIN tbl_racers rc;

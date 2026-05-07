@@ -16,7 +16,7 @@ public class SeasonService {
 
     @Transactional(readOnly = true)
     public List<Season> findAllSeasonByTournamentId(Long tournamentId) {
-        return seasonRepository.findByTournamentId(tournamentId);
+        return seasonRepository.findByTournament_Id(tournamentId);
     }
 
 }

@@ -1,5 +1,6 @@
 package com.tkkt.racetournamentmono.entity;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.tkkt.racetournamentmono.common.RaceResultStatus;
 import jakarta.persistence.*;
 import lombok.*;
@@ -17,11 +18,15 @@ public class RaceResult {
     @Column(name = "id", updatable = false, nullable = false)
     private Long id;
 
-    @Column(name = "race_id", updatable = false, nullable = false)
-    private Long raceId;
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "race_id", nullable = false)
+    @JsonIgnore
+    private Race race;
 
-    @Column(name = "racer_id", nullable = false)
-    private Long racerId;
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "racer_id", nullable = false)
+    @JsonIgnore
+    private Racer racer;
 
     @Column(name = "time")
     private String time;
