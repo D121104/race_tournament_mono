@@ -43,8 +43,8 @@ public class RaceResultService {
     }
 
     @Transactional
-    public RaceResult updateResult(Long resultId, UpdateRaceResultRequest request) {
-        RaceResult result = raceResultRepository.findById(resultId)
+    public RaceResult updateResult(UpdateRaceResultRequest request) {
+        RaceResult result = raceResultRepository.findById(request.getId())
                 .orElseThrow(() -> new AppException(ErrorCode.RACE_RESULT_NOT_FOUND));
 
         if (request.getTime() != null) {

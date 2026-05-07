@@ -12,6 +12,7 @@ import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -28,9 +29,13 @@ public class SponsorContractService {
 
     @Transactional(readOnly = true)
     public List<SponsorContractResponse> getAllContracts() {
-        return sponsorContractRepository.findAll().stream()
-                .map(this::toResponse)
-                .collect(Collectors.toList());
+        ArrayList<SponsorContractResponse> sponsorContractResponses = new ArrayList<>();
+        List<SponsorContract> sponsorContracts = sponsorContractRepository.findAll();
+
+        for (SponsorContract sponsorContract : sponsorContracts) {
+            sponsorContractResponses.add(toResponse(sponsorContract));
+        }
+        return sponsorContractResponses;
     }
 
     @Transactional(readOnly = true)
@@ -107,23 +112,24 @@ public class SponsorContractService {
 
         List<ContractRequirementMapping> mappings =
             contractRequirementMappingRepository.findAllByContract_Id(contract.getId());
-        List<ContractRequirement> requirements = mappings.stream()
-            .map(ContractRequirementMapping::getRequirement)
-            .filter(requirement -> requirement != null)
-            .collect(Collectors.toList());
 
-        Long sponsorId = sponsor != null ? sponsor.getId() : null;
-        Long tournamentId = tournament != null ? tournament.getId() : null;
-        Long seasonId = season != null ? season.getId() : null;
+        List<ContractRequirement> requirements = new ArrayList<>();
+        for (ContractRequirementMapping mapping : mappings) {
+            requirements.add(mapping.getRequirement());
+        }
+
+        Long sponsorId =  sponsor.getId();
+        Long tournamentId = tournament.getId();
+        Long seasonId =  season.getId();
 
         return SponsorContractResponse.builder()
                 .id(contract.getId())
                 .sponsorId(sponsorId)
-                .sponsorName(sponsor != null ? sponsor.getSponsorName() : null)
+                .sponsorName(sponsor.getSponsorName())
                 .tournamentId(tournamentId)
-                .tournamentName(tournament != null ? tournament.getTournamentName() : null)
+                .tournamentName(tournament.getTournamentName())
                 .seasonId(seasonId)
-                .seasonName(season != null ? season.getSeasonName() : null)
+                .seasonName(season.getSeasonName())
                 .contractValue(contract.getContractValue())
                 .startDate(contract.getStartDate())
                 .endDate(contract.getEndDate())

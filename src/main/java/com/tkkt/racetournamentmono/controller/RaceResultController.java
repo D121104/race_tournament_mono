@@ -28,14 +28,13 @@ public class RaceResultController {
                 .build();
     }
 
-    @PostMapping("update/{resultId}")
+    @PostMapping("update")
     public ApiResponse<RaceResult> updateRaceResult(
-            @PathVariable("resultId") Long resultId,
             @RequestBody UpdateRaceResultRequest request) {
         return ApiResponse.<RaceResult>builder()
                 .code(200)
                 .message("Cập nhật kết quả thành công")
-                .result(raceResultService.updateResult(resultId, request))
+                .result(raceResultService.updateResult(request))
                 .build();
     }
 

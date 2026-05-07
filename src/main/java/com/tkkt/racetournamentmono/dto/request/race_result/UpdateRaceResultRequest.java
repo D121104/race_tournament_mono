@@ -9,6 +9,7 @@ import lombok.NoArgsConstructor;
 @AllArgsConstructor
 @NoArgsConstructor
 public class UpdateRaceResultRequest {
+    private Long id;
     private String time;
     private String lapsCompleted;
     private String finalPosition;
